@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Writing Room | IELTS Writing Tracker</title>
+
+<title>The Writing Room | IELTS Writing Journey</title>
 
 <style>
 :root {
   --paper: #f3eddf;
-  --paper-dark: #e9dfce;
-  --ink: #302b27;
+  --cream: #fbf8f0;
+  --dark: #302b27;
+  --brown: #754d43;
   --muted: #766b60;
   --line: #c9bba6;
-  --accent: #754d43;
-  --white: #fbf8f0;
+  --soft: #e9dfce;
 }
 
 * {
@@ -27,100 +28,100 @@ html {
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--dark);
   font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 header {
-  padding: 48px 22px 32px;
   text-align: center;
+  padding: 55px 20px 40px;
+  background: linear-gradient(to bottom, #e8dece, var(--paper));
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, #e8dece, var(--paper));
 }
 
 .eyebrow {
-  font: 11px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--brown);
 }
 
 h1 {
-  font-size: clamp(36px, 7vw, 66px);
-  font-weight: 400;
-  margin: 8px 0 3px;
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: normal;
+  margin: 12px 0 4px;
 }
 
 .subtitle {
-  font-style: italic;
   color: var(--muted);
+  font-style: italic;
   font-size: 17px;
 }
 
-.header-note {
-  max-width: 650px;
-  margin: 18px auto 0;
-  color: #655b51;
+header p {
+  max-width: 600px;
+  margin: 20px auto 0;
   font-size: 14px;
+  color: var(--muted);
 }
 
 nav {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
   padding: 12px;
-  background: rgba(243,237,223,.96);
+  background: rgba(243,237,223,.97);
   border-bottom: 1px solid var(--line);
 }
 
 nav a {
-  font: 11px Arial, sans-serif;
+  color: var(--dark);
+  text-decoration: none;
+  font: 10px Arial, sans-serif;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 8px 11px;
+  padding: 8px 10px;
 }
 
 nav a:hover {
-  color: var(--accent);
+  color: var(--brown);
 }
 
 main {
-  max-width: 1080px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: auto;
   padding: 25px 18px 70px;
 }
 
 .panel {
-  background: rgba(251,248,240,.85);
+  background: var(--cream);
   border: 1px solid var(--line);
-  padding: 24px;
+  padding: 25px;
   margin: 22px 0;
-  box-shadow: 0 12px 35px rgba(55,42,31,.08);
+  box-shadow: 0 10px 30px rgba(55,42,31,.06);
 }
 
-.section-kicker {
+.kicker {
   font: 10px Arial, sans-serif;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--brown);
 }
 
 h2 {
+  font-weight: normal;
   font-size: 29px;
-  font-weight: 400;
-  margin: 3px 0 14px;
+  margin: 4px 0 12px;
 }
 
 h3 {
+  font-weight: normal;
   font-size: 20px;
-  font-weight: 400;
   margin: 0 0 8px;
 }
 
@@ -129,108 +130,81 @@ h3 {
   color: var(--muted);
 }
 
-.progress-wrap {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
-  margin-top: 15px;
-}
-
 .progress-track {
-  height: 10px;
+  height: 11px;
   background: #ded3c1;
   border-radius: 20px;
   overflow: hidden;
+  margin-top: 20px;
 }
 
 .progress-fill {
-  height: 100%;
   width: 0;
-  background: var(--accent);
-  transition: width .25s;
-}
-
-.progress-number {
-  font: 12px Arial, sans-serif;
-  color: var(--accent);
+  height: 100%;
+  background: var(--brown);
+  transition: width .3s ease;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 10px;
+  gap: 12px;
   margin-top: 18px;
 }
 
 .stat {
-  padding: 13px;
-  background: var(--paper-dark);
   text-align: center;
+  background: var(--soft);
+  padding: 15px 8px;
 }
 
 .stat strong {
   display: block;
-  font-size: 25px;
-  font-weight: 400;
+  font-size: 26px;
+  font-weight: normal;
 }
 
 .stat span {
   font: 10px Arial, sans-serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
-}
-
-.day-card, .video-card {
-  border: 1px solid var(--line);
-  padding: 17px;
-  background: var(--white);
-}
-
-.day-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.day-number {
-  font: 10px Arial, sans-serif;
-  letter-spacing: 1.5px;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.tag {
-  font: 10px Arial, sans-serif;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--muted);
+}
+
+.week-heading {
+  margin: 32px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.day-card {
+  background: var(--cream);
   border: 1px solid var(--line);
-  padding: 3px 6px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.day-label {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brown);
 }
 
 .task {
   display: flex;
-  gap: 10px;
   align-items: flex-start;
-  margin: 10px 0;
+  gap: 10px;
+  margin: 12px 0;
   font-size: 14px;
 }
 
-input[type="checkbox"] {
-  accent-color: var(--accent);
+.task input {
   width: 16px;
   height: 16px;
-  flex: 0 0 16px;
-  margin: 3px 0 0;
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: var(--brown);
   cursor: pointer;
 }
 
@@ -240,104 +214,86 @@ input[type="checkbox"] {
 
 .task input:checked + label {
   text-decoration: line-through;
-  color: #938779;
+  color: #968a7d;
 }
 
-.task-group {
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 1px solid #e2d9ca;
+.lesson-box {
+  background: #eee6d9;
+  border-left: 3px solid var(--brown);
+  padding: 13px 15px;
+  margin: 12px 0;
+}
+
+.lesson-box a {
+  color: var(--brown);
+  font-size: 13px;
+}
+
+.lesson-name {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.teacher {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
 }
 
 .video-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 17px;
 }
 
-.video-card p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.video-card a, .resource a {
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.video-meta {
-  font: 10px Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent);
-}
-
-.resource-list {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-}
-
-.resource {
-  border-left: 2px solid #9b7868;
-  padding: 5px 12px;
-}
-
-.resource strong {
-  font-weight: 400;
+.video-card a {
+  color: var(--brown);
 }
 
 textarea {
   width: 100%;
-  min-height: 130px;
-  resize: vertical;
-  background: #fffdf7;
+  min-height: 150px;
+  padding: 13px;
   border: 1px solid var(--line);
-  padding: 12px;
+  background: #fffdf7;
+  color: var(--dark);
   font: 14px Georgia, serif;
-  color: var(--ink);
+  resize: vertical;
 }
 
 button {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fffaf0;
-  padding: 10px 15px;
+  background: var(--brown);
+  border: 1px solid var(--brown);
+  color: white;
+  padding: 11px 16px;
+  cursor: pointer;
   font: 11px Arial, sans-serif;
   letter-spacing: 1px;
   text-transform: uppercase;
-  cursor: pointer;
 }
 
 button.secondary {
   background: transparent;
-  color: var(--accent);
-}
-
-.button-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 20px 0;
+  color: var(--brown);
 }
 
 footer {
+  border-top: 1px solid var(--line);
   text-align: center;
+  padding: 30px 15px;
   color: var(--muted);
   font-size: 12px;
-  padding: 30px 15px;
-  border-top: 1px solid var(--line);
 }
 
 @media(max-width:700px) {
-  .grid, .resource-list {
+  .video-grid {
     grid-template-columns: 1fr;
   }
 
@@ -350,8 +306,8 @@ footer {
   }
 
   nav a {
-    padding: 7px;
     font-size: 9px;
+    padding: 7px;
   }
 }
 </style>
@@ -360,19 +316,25 @@ footer {
 <body>
 
 <header>
-  <div class="eyebrow">A personal study archive · English language</div>
+  <div class="eyebrow">A personal academic study archive</div>
+
   <h1>The Writing Room</h1>
-  <div class="subtitle">A 30-day journey towards confident IELTS writing</div>
-  <p class="header-note">
-    Build from the sentence up. Learn the structure,
-    practise deliberately, and keep track of every small step.
+
+  <div class="subtitle">
+    From your first sentence to confident IELTS writing
+  </div>
+
+  <p>
+    Thirty days of deliberate practice.
+    Build your grammar, develop your academic voice,
+    and learn to express your ideas with confidence.
   </p>
 </header>
 
 <nav>
   <a href="#progress">Progress</a>
-  <a href="#plan">30-day plan</a>
-  <a href="#videos">Video library</a>
+  <a href="#curriculum">Study plan</a>
+  <a href="#teachers">Teachers</a>
   <a href="#routine">Daily routine</a>
   <a href="#notebook">Notebook</a>
 </nav>
@@ -380,546 +342,609 @@ footer {
 <main>
 
 <section class="panel" id="progress">
-  <div class="section-kicker">Your study dashboard</div>
-  <h2>Keep your place.</h2>
+
+  <div class="kicker">Your study dashboard</div>
+
+  <h2>Your progress</h2>
+
   <p class="small">
-    Tick off each task as you complete it.
-    Your progress is saved automatically in this browser.
+    Complete the tasks and tick the boxes.
+    Your progress will be saved automatically.
   </p>
 
-  <div class="progress-wrap">
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <div class="progress-number" id="progressText">0% complete</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
   </div>
 
+  <p class="small" id="progressText">0% completed</p>
+
   <div class="stats">
+
     <div class="stat">
       <strong id="doneCount">0</strong>
-      <span>Tasks completed</span>
+      <span>Completed tasks</span>
     </div>
+
     <div class="stat">
       <strong id="totalCount">0</strong>
       <span>Total tasks</span>
     </div>
+
     <div class="stat">
-      <strong id="dayCount">0 / 30</strong>
-      <span>Days completed</span>
+      <strong id="dayCount">0/30</strong>
+      <span>Completed days</span>
     </div>
+
   </div>
+
 </section>
 
-<section class="panel" id="plan">
-  <div class="section-kicker">The curriculum</div>
-  <h2>Your 30-day plan</h2>
+<section class="panel" id="curriculum">
+
+  <div class="kicker">Thirty days of learning</div>
+
+  <h2>Your curriculum</h2>
+
   <p class="small">
-    The first week focuses on sentence construction.
-    Weeks 2–4 gradually introduce both IELTS writing tasks.
+    Week 1 combines sentence construction with IELTS practice.
+    From Week 2 onwards, IELTS Writing becomes the main focus.
   </p>
-  <div id="days" class="grid"></div>
+
+  <div id="studyPlan"></div>
+
 </section>
 
-<section class="panel" id="videos">
-  <div class="section-kicker">Watch · learn · practise</div>
-  <h2>Video library</h2>
-  <p class="small">
-    Watch actively: pause, take notes, and create your own examples.
-  </p>
+<section class="panel" id="teachers">
 
-  <h3>Five IELTS-focused sentence lessons</h3>
-  <div class="grid" id="ieltsVideos"></div>
+  <div class="kicker">Your teaching library</div>
+
+  <h2>Five IELTS educators</h2>
+
+  <div id="teacherLibrary" class="video-grid"></div>
 
   <hr>
 
-  <h3>Five general and academic sentence lessons</h3>
-  <div class="grid" id="academicVideos"></div>
+  <h2>Five academic sentence-building resources</h2>
 
-  <hr>
+  <div id="sentenceLibrary" class="video-grid"></div>
 
-  <h3>Additional IELTS writing resources</h3>
-  <div class="resource-list" id="extraResources"></div>
 </section>
 
 <section class="panel" id="routine">
-  <div class="section-kicker">A repeatable study habit</div>
-  <h2>Your daily routine</h2>
-  <div id="routineTasks"></div>
-  <p class="small">
-    Total: approximately 1 hour 55 minutes.
-  </p>
+
+  <div class="kicker">Your daily study habit</div>
+
+  <h2>Daily routine</h2>
+
+  <div id="dailyRoutine"></div>
+
 </section>
 
 <section class="panel" id="notebook">
-  <div class="section-kicker">Private study notes</div>
-  <h2>Mistake & vocabulary notebook</h2>
+
+  <div class="kicker">Your private study archive</div>
+
+  <h2>Mistake and vocabulary notebook</h2>
+
   <p class="small">
-    Record mistakes, corrected sentences, useful structures,
-    and new academic vocabulary.
+    Save your mistakes, corrections, new vocabulary,
+    and useful sentence structures.
   </p>
 
   <textarea id="notes"
-    placeholder="Example:
-Mistake: People is...
-Correction: People are...
+    placeholder="Mistake:
+Correction:
+Why it was wrong:
 
-New structure: Although + subject + verb, ...">
-  </textarea>
+New vocabulary:
+Useful sentence structure:
+My own example:"></textarea>
 
-  <div class="button-row">
-    <button id="saveNotes">Save notes</button>
-    <button class="secondary" id="resetProgress">
-      Reset all checkboxes
-    </button>
-  </div>
+  <br><br>
+
+  <button id="saveNotes">Save notes</button>
+
+  <button class="secondary" id="resetProgress">
+    Reset progress
+  </button>
 
   <p class="small" id="saveStatus"></p>
+
 </section>
 
 </main>
 
 <footer>
-  THE WRITING ROOM · 30 DAYS OF CONSISTENT PRACTICE<br>
-  Progress and notes are stored locally in this browser.
+  THE WRITING ROOM · A 30-DAY ACADEMIC WRITING JOURNEY
 </footer>
-
 <script>
 
-const plan = [
+const studyPlan = [
 
-["Build the foundation","Sentence basics",[
-"Watch a lesson on sentence structure and identify the subject, verb, and object.",
-"Write 15 simple sentences using correct English word order.",
-"Practise IELTS-style ideas: write 3 simple sentences about education or technology."
-]],
+{
+week:"WEEK ONE",
+theme:"Sentence Building + IELTS Foundations",
+days:[
 
-["Simple sentences","Word order",[
-"Study subject + verb + object and basic sentence patterns.",
-"Write 15 clear sentences about daily life, education, and society.",
-"Check every sentence for a subject, a verb, capital letter, and full stop."
-]],
+{
+title:"Building Your First Sentences",
+tasks:[
+"Learn the basic sentence pattern: Subject + Verb + Object.",
+"Write 15 simple sentences about education, technology and daily life.",
+"IELTS practice: Read one Writing Task 2 question and identify its topic.",
+"Write 5 simple sentences expressing your opinion about the question.",
+"Correct your sentences for word order, capital letters and punctuation."
+],
+video:"academic1",
+ielts:"ielts1"
+},
 
-["Compound sentences","Joining equal ideas",[
-"Learn to join independent clauses with and, but, so, and or.",
-"Combine 10 pairs of short sentences into compound sentences.",
-"Write 5 compound sentences about the advantages of online learning."
-]],
+{
+title:"Word Order and Sentence Expansion",
+tasks:[
+"Study subjects, verbs, objects, adjectives and adverbs.",
+"Write 10 sentences using different sentence patterns.",
+"Expand 5 short sentences by adding details.",
+"IELTS practice: Write 5 sentences about the advantages of online education.",
+"Write a short paragraph of 4–5 sentences."
+],
+video:"academic2",
+ielts:"ielts2"
+},
 
-["Complex sentences I","Reasons and contrast",[
-"Study because, although, while, and since.",
-"Write 10 sentences giving reasons and 5 showing contrast.",
-"Turn 5 simple IELTS-topic ideas into complex sentences."
-]],
+{
+title:"Compound Sentences",
+tasks:[
+"Learn how to join independent clauses using and, but, so and or.",
+"Combine 10 pairs of simple sentences.",
+"Write 10 original compound sentences.",
+"IELTS practice: Write a paragraph about the advantages and disadvantages of studying online.",
+"Check that every sentence expresses a complete idea."
+],
+video:"academic3",
+ielts:"ielts3"
+},
 
-["Complex sentences II","Relative clauses",[
-"Learn how who, which, and that add information.",
-"Expand 10 basic sentences with a relative clause.",
-"Write 5 sentences describing people, places, or technology."
-]],
+{
+title:"Complex Sentences",
+tasks:[
+"Study because, although, while, since and if.",
+"Write 10 sentences expressing reasons.",
+"Write 5 sentences expressing contrast.",
+"IELTS practice: Answer the question 'Why do some people prefer online education?' using complex sentences.",
+"Combine simple ideas into 5 complex sentences."
+],
+video:"academic4",
+ielts:"ielts4"
+},
 
-["Academic sentence style","Precision and clarity",[
-"Study formal tone, precise verbs, and avoiding unnecessary words.",
-"Rewrite 10 everyday sentences in a suitable academic style.",
-"Practise 5 academic sentences about education or employment."
-]],
+{
+title:"Relative Clauses",
+tasks:[
+"Learn how to use who, which and that.",
+"Write 10 sentences containing relative clauses.",
+"Add additional information to 5 basic sentences.",
+"IELTS practice: Write 5 sentences about the importance of education.",
+"Write a paragraph using at least 3 relative clauses."
+],
+video:"academic5",
+ielts:"ielts5"
+},
 
-["Week 1 review","Sentence check-up",[
-"Review simple, compound, and complex sentence structures.",
-"Write one short paragraph of 5–7 sentences about online learning.",
-"Correct your paragraph and record your three most common mistakes."
-]],
+{
+title:"Academic Sentence Construction",
+tasks:[
+"Study formal and informal sentence styles.",
+"Replace informal expressions with suitable academic alternatives.",
+"Rewrite 10 basic sentences in a more formal style.",
+"IELTS practice: Write an introduction for an opinion essay.",
+"Check your introduction for clarity and grammatical accuracy."
+],
+ielts:"ielts1"
+},
 
-["Task 1 foundations","Introduction and overview",[
-"Learn the purpose and structure of Academic Task 1.",
-"Practise paraphrasing a chart question in one sentence.",
-"Study how to write a clear overview. Do not invent data."
-]],
+{
+title:"Week One Assessment",
+tasks:[
+"Review all five academic sentence-building lessons.",
+"Write 10 simple, 10 compound and 10 complex sentences.",
+"IELTS practice: Write one introduction and one body paragraph.",
+"Review your sentence structure and grammar.",
+"Create a list of your five most common mistakes."
+],
+ielts:"ielts2"
+}
 
-["Line graphs","Trends and comparisons",[
-"Learn vocabulary for increases, decreases, and stability.",
-"Write 8 sentences describing trends.",
-"Write a short Task 1 response using a line graph."
-]],
+]},
 
-["Bar charts","Comparing categories",[
-"Practise comparative and superlative structures.",
-"Write 8 comparisons using accurate figures.",
-"Write an introduction and overview for a bar chart."
-]],
+{
+week:"WEEK TWO",
+theme:"IELTS Academic Writing Task 1",
+days:[
 
-["Pie charts and tables","Proportions and data",[
-"Practise describing proportions and ranking values.",
-"Write 8 sentences comparing categories.",
-"Write two body paragraphs from a simple chart or table."
-]],
+{
+title:"Understanding Task 1",
+tasks:[
+"Learn the structure of Academic Writing Task 1.",
+"Study how to paraphrase the question.",
+"Learn the difference between an introduction and an overview.",
+"Practise writing 3 different introductions.",
+"Write one overview describing the most important features of a chart."
+],
+ielts:"ielts3"
+},
 
-["Maps","Describing change",[
-"Learn location language and passive structures for map changes.",
-"Write 8 sentences comparing a place before and after development.",
-"Plan a map response with an introduction, overview, and two body paragraphs."
-]],
+{
+title:"Line Graphs",
+tasks:[
+"Learn vocabulary for upward and downward trends.",
+"Study verbs such as increase, decline, rise and fluctuate.",
+"Write 10 sentences describing changes.",
+"IELTS practice: Describe a line graph in two body paragraphs.",
+"Review your use of numbers and comparisons."
+],
+ielts:"ielts4"
+},
 
-["Processes","Sequencing stages",[
-"Study sequencing language and the passive voice.",
-"Describe a simple process in 8 ordered sentences.",
-"Write a short process response with a clear beginning and ending."
-]],
+{
+title:"Bar Charts",
+tasks:[
+"Study comparative and superlative structures.",
+"Practise comparing the highest and lowest figures.",
+"Write 10 sentences comparing different categories.",
+"IELTS practice: Write an introduction and overview for a bar chart.",
+"Write a complete Task 1 response."
+],
+ielts:"ielts5"
+},
 
-["Task 1 review","Timed practice",[
-"Choose one Task 1 question and plan it.",
-"Write a response of at least 150 words in 20 minutes.",
-"Review task achievement, organisation, vocabulary, and grammar."
-]],
+{
+title:"Pie Charts and Tables",
+tasks:[
+"Learn how to describe proportions and percentages.",
+"Study expressions such as accounted for, represented and constituted.",
+"Write 10 sentences describing numerical information.",
+"IELTS practice: Compare two pie charts.",
+"Write a short response using accurate comparisons."
+],
+ielts:"ielts1"
+},
 
-["Task 2 foundations","Essay structure",[
-"Learn the introduction, body paragraph, and conclusion structure.",
-"Plan an answer to one IELTS Task 2 question.",
-"Write a clear thesis statement and two topic sentences."
-]],
+{
+title:"Maps",
+tasks:[
+"Study vocabulary for location and direction.",
+"Learn useful passive structures.",
+"Practise describing changes between two maps.",
+"IELTS practice: Write an introduction and overview for a map question.",
+"Complete a full map response."
+],
+ielts:"ielts2"
+},
 
-["Opinion essays","Agree or disagree",[
+{
+title:"Process Diagrams",
+tasks:[
+"Learn sequencing expressions.",
+"Study the passive voice.",
+"Write 10 sentences describing stages of a process.",
+"IELTS practice: Describe a process from beginning to end.",
+"Check whether your description follows the correct sequence."
+],
+ielts:"ielts3"
+},
+
+{
+title:"Task 1 Weekly Assessment",
+tasks:[
+"Review the different Task 1 question types.",
+"Complete one line graph exercise.",
+"Complete one map or process exercise.",
+"Write one full Task 1 response in 20 minutes.",
+"Review grammar, vocabulary, organisation and task achievement."
+],
+ielts:"ielts4"
+}
+
+]},
+
+{
+week:"WEEK THREE",
+theme:"IELTS Academic Writing Task 2",
+days:[
+
+{
+title:"Understanding Essay Structure",
+tasks:[
+"Study the introduction, body paragraphs and conclusion.",
+"Learn how to identify the instruction words in a question.",
+"Practise creating essay outlines.",
+"Write 3 thesis statements.",
+"Write one complete essay plan."
+],
+ielts:"ielts5"
+},
+
+{
+title:"Opinion Essays",
+tasks:[
+"Study agree and disagree questions.",
 "Learn how to express a clear position.",
-"Write 5 thesis statements for different opinion questions.",
-"Write one introduction and one body paragraph."
-]],
+"Write 5 different thesis statements.",
+"Develop two body paragraphs supporting your position.",
+"Write a complete opinion essay."
+],
+ielts:"ielts1"
+},
 
-["Discussion essays","Both views",[
-"Learn how to explain two sides of an issue.",
-"Write two balanced topic sentences.",
-"Write one body paragraph for each viewpoint."
-]],
+{
+title:"Discussion Essays",
+tasks:[
+"Study questions asking you to discuss both views.",
+"Learn how to explain two different perspectives.",
+"Write 5 topic sentences.",
+"Develop one paragraph for each viewpoint.",
+"Write a complete discussion essay."
+],
+ielts:"ielts2"
+},
 
-["Advantages and disadvantages","Balanced argument",[
-"Practise comparing benefits and drawbacks.",
-"Write 5 sentences explaining advantages and 5 explaining disadvantages.",
-"Plan an essay and write its introduction."
-]],
+{
+title:"Advantages and Disadvantages",
+tasks:[
+"Study how to compare benefits and drawbacks.",
+"Practise explaining advantages with examples.",
+"Practise explaining disadvantages with examples.",
+"Write an essay plan.",
+"Write a complete advantages and disadvantages essay."
+],
+ielts:"ielts3"
+},
 
-["Problem and solution essays","Cause and response",[
-"Learn to distinguish causes, problems, and solutions.",
+{
+title:"Problem and Solution Essays",
+tasks:[
+"Learn the difference between problems, causes and solutions.",
 "Write 5 cause-and-effect sentences.",
-"Write one developed problem-and-solution body paragraph."
-]],
+"Develop 5 possible solutions to common IELTS problems.",
+"Write two developed body paragraphs.",
+"Complete a problem and solution essay."
+],
+ielts:"ielts4"
+},
 
-["Two-part questions","Answer every part",[
-"Practise identifying each question in a two-part prompt.",
-"Make a plan that answers both parts directly.",
-"Write an introduction and two focused body paragraphs."
-]],
+{
+title:"Two-Part Questions",
+tasks:[
+"Learn how to identify both parts of a question.",
+"Practise planning an answer to each part.",
+"Write 5 introductions for two-part questions.",
+"Develop two body paragraphs that directly answer the prompt.",
+"Write a complete two-part essay."
+],
+ielts:"ielts5"
+},
 
-["Task 2 review","Essay practice",[
-"Choose one Task 2 question and plan for 5 minutes.",
-"Write at least 250 words in 40 minutes.",
-"Check whether every part of the question is answered."
-]],
+{
+title:"Task 2 Weekly Assessment",
+tasks:[
+"Review the five main Task 2 essay types.",
+"Plan an opinion essay.",
+"Write one complete Task 2 essay in 40 minutes.",
+"Check whether every part of the question has been answered.",
+"Identify your five most common essay-writing mistakes."
+],
+ielts:"ielts1"
+}
 
-["Grammar development","Accuracy and variety",[
-"Review tense consistency, subject–verb agreement, articles, and punctuation.",
-"Correct 15 sentences containing grammar mistakes.",
-"Rewrite one paragraph, improving accuracy without making it longer unnecessarily."
-]],
+]},
 
-["Vocabulary development","Precise academic language",[
-"Build a topic vocabulary page for education, work, and technology.",
-"Practise paraphrasing without changing the meaning.",
-"Use 8 new words naturally in original sentences."
-]],
+{
+week:"WEEK FOUR",
+theme:"Advanced Writing, Accuracy and Examination Practice",
+days:[
 
-["Coherence and cohesion","Logical flow",[
-"Study how ideas connect within and between paragraphs.",
-"Reorder a mixed-up paragraph into a logical sequence.",
-"Write a paragraph using clear referencing and a few appropriate linking expressions."
-]],
+{
+title:"Grammar Accuracy",
+tasks:[
+"Review subject–verb agreement.",
+"Practise articles, prepositions and verb tenses.",
+"Correct 15 sentences containing grammatical mistakes.",
+"Rewrite one paragraph with improved grammar.",
+"Write 5 complex sentences accurately."
+],
+ielts:"ielts2"
+},
 
-["Personal error review","Your recurring mistakes",[
-"Read your previous writing and identify recurring errors.",
-"Create a list of your five most frequent mistakes.",
-"Write 10 corrected sentences that target those mistakes."
-]],
+{
+title:"Academic Vocabulary",
+tasks:[
+"Study vocabulary related to education.",
+"Study vocabulary related to employment.",
+"Study vocabulary related to technology.",
+"Practise paraphrasing without changing meaning.",
+"Use 10 new academic words in original sentences."
+],
+ielts:"ielts3"
+},
 
-["Task 1 intensive","Improve data reporting",[
-"Complete one timed Task 1 response.",
-"Check the overview and select the most important features.",
-"Rewrite the weakest paragraph using accurate comparisons."
-]],
+{
+title:"Coherence and Cohesion",
+tasks:[
+"Study topic sentences and paragraph organisation.",
+"Practise using referencing words.",
+"Learn how to connect ideas logically.",
+"Rewrite a poorly organised paragraph.",
+"Write one well-developed IELTS body paragraph."
+],
+ielts:"ielts4"
+},
 
-["Task 2 intensive","Develop ideas",[
-"Plan two different Task 2 questions.",
-"Write one complete essay in 40 minutes.",
-"Check paragraph development, relevance, and sentence accuracy."
-]],
+{
+title:"Finding Your Weaknesses",
+tasks:[
+"Review your previous IELTS writing exercises.",
+"Identify recurring grammar mistakes.",
+"Identify weaknesses in paragraph development.",
+"Practise your two weakest areas.",
+"Rewrite one of your previous essays."
+],
+ielts:"ielts5"
+},
 
-["Full mock test","Both tasks",[
-"Complete Task 1 in 20 minutes and Task 2 in 40 minutes.",
-"Use the correct minimum word counts: 150 for Task 1 and 250 for Task 2.",
-"Review both responses and note your biggest weaknesses."
-]],
+{
+title:"Task 1 Intensive Practice",
+tasks:[
+"Choose a new Academic Task 1 question.",
+"Plan your response before writing.",
+"Complete a full response in 20 minutes.",
+"Review your overview and comparisons.",
+"Rewrite your weakest paragraph."
+],
+ielts:"ielts1"
+},
 
-["Targeted revision","Repair weak areas",[
-"Choose your two weakest areas from the mock test.",
-"Study those areas and complete focused exercises.",
-"Rewrite the weakest section of your mock test."
-]],
+{
+title:"Task 2 Intensive Practice",
+tasks:[
+"Choose a new Task 2 question.",
+"Spend 5 minutes planning your ideas.",
+"Write a complete essay in 40 minutes.",
+"Check your thesis statement and topic sentences.",
+"Review grammar, vocabulary and argument development."
+],
+ielts:"ielts2"
+},
 
-["Final practice","Exam conditions",[
+{
+title:"Full IELTS Writing Mock Test",
+tasks:[
+"Complete Task 1 in 20 minutes.",
+"Complete Task 2 in 40 minutes.",
+"Check that Task 1 has at least 150 words.",
+"Check that Task 2 has at least 250 words.",
+"Review both responses and record your mistakes."
+],
+ielts:"ielts3"
+},
+
+{
+title:"Targeted Revision",
+tasks:[
+"Choose your three weakest writing skills.",
+"Complete exercises targeting those skills.",
+"Rewrite your weakest Task 1 paragraph.",
+"Rewrite your weakest Task 2 paragraph.",
+"Compare your new writing with your earlier work."
+],
+ielts:"ielts4"
+},
+
+{
+title:"Final Writing Practice",
+tasks:[
 "Complete a fresh Task 1 response in 20 minutes.",
 "Complete a fresh Task 2 response in 40 minutes.",
-"Proofread both responses and record any repeated errors."
-]],
+"Proofread both responses.",
+"Check sentence variety and grammatical accuracy.",
+"Record your remaining weaknesses."
+],
+ielts:"ielts5"
+},
 
-["Final review","Measure your progress",[
-"Review your mistake notebook and vocabulary notes.",
-"Write a final Task 2 response and compare it with your Day 7 paragraph.",
-"Celebrate the progress and set your next writing goal."
-]]
-
-];
-
-const ieltsVideos = [
-
-["Sentence Types: Simple, Compound and Complex",
-"Learn English Lab",
-"Understand the three core sentence patterns.",
-"https://www.youtube.com/watch?v=m9Avsw-kK-s"],
-
-["Start Writing Complex IELTS Sentences",
-"Fastrack IELTS",
-"See how a basic idea can become a more complex IELTS sentence.",
-"https://www.youtube.com/watch?v=3oVjDNxd5wI"],
-
-["IELTS Grammar: Connecting Sentences",
-"IELTS Liz",
-"Learn to connect two sentences into one complex sentence.",
-"https://ieltsliz.com/ielts-writing-task-2-connecting-sentences/"],
-
-["Grammar for IELTS Writing: Adding a Clause",
-"IELTS Liz",
-"Practise adding clauses to develop a sentence.",
-"https://ieltsliz.com/ielts-grammar-adding-a-clause/"],
-
-["Lesson 5: Sentence Types",
-"TED IELTS",
-"A lesson on the four main sentence types.",
-"https://ted-ielts.com/free-ielts-writing-course/lesson-5-sentence-types/"]
-
-];
-
-const academicVideos = [
-
-["Understanding Sentence Structure",
-"University College Cork",
-"A university resource explaining how sentences are built.",
-"https://www.youtube.com/watch?v=pJQrD0pGUjI"],
-
-["Check Your Clauses",
-"University College Cork",
-"A short lesson on clauses and how they work.",
-"https://youtu.be/5Uamq6ZjCTg"],
-
-["Sentence Structure: Academic Writing",
-"Boston University",
-"A resource on phrases, clauses, word order, and sentence problems.",
-"https://www.bu.edu/teaching-writing/files/2020/02/Sentence-Structure-Script.pdf"],
-
-["Academic Style",
-"James Madison University",
-"University resources on formal style, information flow, and concise writing.",
-"https://www.jmu.edu/learning/writing-center/link-library/grammar-punctuation-style/academic-style.shtml"],
-
-["Writing Clear Paragraphs",
-"University of the Sunshine Coast",
-"A resource on topic sentences and paragraph flow.",
-"https://libguides.usc.edu.au/academic-writing/writing-clear-paragraphs"]
-
-];
-
-const extras = [
-
-["IELTS Liz – Task 2 video lessons",
-"Lessons covering introductions, examples, linking, and paraphrasing.",
-"https://ieltsliz.com/ielts-video-lesson-writing-task-2/"],
-
-["IELTS Liz – Task 1 video lessons",
-"A collection of Academic Task 1 lessons.",
-"https://ieltsliz.com/free-ielts-videos-writing-task-1/"],
-
-["British Council – Grammar",
-"Grammar guidance for IELTS Academic Writing.",
-"https://takeielts.britishcouncil.org/prepare/ielts-academic/writing/tips-grammar"],
-
-["British Council – Coherence and Cohesion",
-"Guidance on organising and connecting ideas.",
-"https://takeielts.britishcouncil.org/prepare/ielts-academic/writing/tips-coherence-cohesion"],
-
-["British Council – Lexical Resource",
-"Guidance on vocabulary range and accuracy.",
-"https://takeielts.britishcouncil.org/prepare/ielts-academic/writing/tips-lexical-resources"]
-
-];
-
-const dayHost = document.getElementById("days");
-
-plan.forEach((day, i) => {
-  const card = document.createElement("article");
-  card.className = "day-card";
-
-  const tasks = day[2].map((task, j) => `
-    <div class="task">
-      <input type="checkbox" id="d${i+1}t${j+1}" data-task>
-      <label for="d${i+1}t${j+1}">${task}</label>
-    </div>
-  `).join("");
-
-  card.innerHTML = `
-    <div class="day-top">
-      <div>
-        <div class="day-number">Day ${i+1}</div>
-        <h3>${day[0]}</h3>
-      </div>
-      <span class="tag">${day[1]}</span>
-    </div>
-    <div class="task-group">${tasks}</div>
-  `;
-
-  dayHost.appendChild(card);
-});
-
-function renderVideos(list, target) {
-  const host = document.getElementById(target);
-
-  list.forEach((video, i) => {
-    const card = document.createElement("article");
-    card.className = "video-card";
-
-    card.innerHTML = `
-      <div class="video-meta">
-        Lesson ${i+1} · ${video[1]}
-      </div>
-      <h3>${video[0]}</h3>
-      <p>${video[2]}</p>
-      <a href="${video[3]}" target="_blank" rel="noopener noreferrer">
-        Open lesson ↗
-      </a>
-    `;
-
-    host.appendChild(card);
-  });
+{
+title:"Your Final Assessment",
+tasks:[
+"Review your vocabulary and mistake notebook.",
+"Write a final Task 2 essay.",
+"Compare it with your Day 7 writing.",
+"Review your progress across all four IELTS assessment criteria.",
+"Set your next 30-day writing goal."
+],
+ielts:"ielts1"
 }
 
-renderVideos(ieltsVideos, "ieltsVideos");
-renderVideos(academicVideos, "academicVideos");
+]}
 
-document.getElementById("extraResources").innerHTML =
-  extras.map(item => `
-    <div class="resource">
-      <strong>${item[0]}</strong>
-      <p class="small">${item[1]}</p>
-      <a href="${item[2]}" target="_blank" rel="noopener noreferrer">
-        Open resource ↗
-      </a>
-    </div>
-  `).join("");
-
-const routine = [
-  "Watch one lesson (about 20 minutes).",
-  "Study the grammar and take notes (about 20 minutes).",
-  "Write 10–15 original sentences (about 25 minutes).",
-  "Combine and improve sentences (about 20 minutes).",
-  "Complete a small IELTS writing exercise (about 20 minutes).",
-  "Review mistakes and record vocabulary (about 10 minutes)."
 ];
-
-document.getElementById("routineTasks").innerHTML =
-  routine.map((item, i) => `
-    <div class="task">
-      <input type="checkbox" id="routine${i}" data-routine>
-      <label for="routine${i}">${item}</label>
-    </div>
-  `).join("");
-
-const KEY = "writingRoomTracker_v1";
-const NOTEKEY = "writingRoomNotes_v1";
-
-function saveChecks() {
-  const state = {};
-
-  document.querySelectorAll("[data-task], [data-routine]")
-    .forEach(item => {
-      state[item.id] = item.checked;
-    });
-
-  localStorage.setItem(KEY, JSON.stringify(state));
-  updateProgress();
-}
-
-function loadChecks() {
-  let state = {};
-
-  try {
-    state = JSON.parse(localStorage.getItem(KEY) || "{}");
-  } catch (error) {}
-
-  document.querySelectorAll("[data-task], [data-routine]")
-    .forEach(item => {
-      item.checked = !!state[item.id];
-    });
-
-  updateProgress();
-}
-
-function updateProgress() {
-  const all = [...document.querySelectorAll("[data-task]")];
-  const done = all.filter(item => item.checked).length;
-
-  const completedDays = plan.filter((_, i) =>
-    [1,2,3].every(n =>
-      document.getElementById(`d${i+1}t${n}`).checked
-    )
-  ).length;
-
-  const percent = Math.round(done / all.length * 100);
-
-  document.getElementById("progressFill").style.width =
-    percent + "%";
-
-  document.getElementById("progressText").textContent =
-    percent + "% complete";
-
-  document.getElementById("doneCount").textContent = done;
-  document.getElementById("totalCount").textContent = all.length;
-
-  document.getElementById("dayCount").textContent =
-    completedDays + " / 30";
-}
-
-document.addEventListener("change", event => {
-  if (event.target.matches("[data-task], [data-routine]")) {
-    saveChecks();
-  }
-});
-
-loadChecks();
-
-const notes = document.getElementById("notes");
-notes.value = localStorage.getItem(NOTEKEY) || "";
-
-document.getElementById("saveNotes").addEventListener("click", () => {
-  localStorage.setItem(NOTEKEY, notes.value);
-
-  document.getElementById("saveStatus").textContent =
-    "Your notes have been saved in this browser.";
-});
-
-document.getElementById("resetProgress").addEventListener("click", () => {
-  if (confirm("Reset all completed checkboxes? Your notes will be kept.")) {
-    document.querySelectorAll("[data-task], [data-routine]")
-      .forEach(item => item.checked = false);
-
-    saveChecks();
-  }
-});
 
 </script>
+<script>
+const lessonLibrary = {
+  academic: [
+    {
+      id: "academic1",
+      teacher: "Purdue OWL",
+      title: "Understanding Sentence Style",
+      focus: "Learn how to make sentences clearer, more precise and less repetitive.",
+      url: "https://owl.purdue.edu/owl_exercises/sentence_style/index.html"
+    },
+    {
+      id: "academic2",
+      teacher: "Boston University",
+      title: "Sentence Structure",
+      focus: "Understand the basic structure of English sentences and how their parts work together.",
+      url: "https://www.bu.edu/teaching-writing/resources/sentence-structure/"
+    },
+    {
+      id: "academic3",
+      teacher: "Fullerton College",
+      title: "Writing Video Workshops",
+      focus: "Practise writing skills through guided video lessons and explanations.",
+      url: "https://academicsupport.fullcoll.edu/writing-center/video-workshops/"
+    },
+    {
+      id: "academic4",
+      teacher: "James Madison University",
+      title: "Academic Style",
+      focus: "Learn how to express ideas in a more formal and academic way.",
+      url: "https://www.jmu.edu/learning/writing-center/link-library/grammar-punctuation-style/academic-style.shtml"
+    },
+    {
+      id: "academic5",
+      teacher: "Purdue OWL",
+      title: "Sentence Structure and Variety",
+      focus: "Study simple, compound, complex and compound-complex sentences.",
+      url: "https://owl.purdue.edu/owl/graduate_writing/introduction_to_writing/documents/revising-and-editing/sentence-structure-activity.pdf"
+    }
+  ],
 
-</body>
-</html>
+  ielts: [
+    {
+      id: "ielts1",
+      teacher: "Christopher Pell",
+      channel: "IELTS Advantage",
+      focus: "Essay structure, planning, task response and writing strategies.",
+      url: "https://www.youtube.com/@Ieltsadvantage"
+    },
+    {
+      id: "ielts2",
+      teacher: "Asiya Miart",
+      channel: "Fastrack IELTS",
+      focus: "Step-by-step explanations, essay writing and practical IELTS strategies.",
+      url: "https://www.youtube.com/@FasTrackIELTS"
+    },
+    {
+      id: "ielts3",
+      teacher: "Liz Ferguson",
+      channel: "IELTS Liz",
+      focus: "Clear explanations of IELTS Writing Task 1 and Task 2.",
+      url: "https://www.youtube.com/@ieltsliz"
+    },
+    {
+      id: "ielts4",
+      teacher: "E2 IELTS Teaching Team",
+      channel: "E2 IELTS",
+      focus: "Guided lessons, essay planning and exam techniques.",
+      url: "https://www.youtube.com/@E2IELTS"
+    },
+    {
+      id: "ielts5",
+      teacher: "Simon Corcoran",
+      channel: "IELTS Simon",
+      focus: "Writing fundamentals, essay ideas and clear explanations.",
+      url: "https://ielts-simon.com/"
+    }
+  ]
+};
+</script>
